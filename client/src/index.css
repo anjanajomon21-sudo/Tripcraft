@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-forest-950: #0f2419;
+  --color-forest-900: #163325;
+  --color-forest-800: #1b3b2b;
+  --color-forest-700: #254d38;
+  --color-forest-600: #33664b;
+  --color-forest-100: #e5ede8;
+
+  --color-offwhite: #faf8f4;
+  --color-cream: #f3efe6;
+
+  --color-sand-50: #fbf8f3;
+  --color-sand-100: #f3ece0;
+  --color-sand-200: #e8dcc8;
+  --color-sand-300: #d4b996;
+  --color-sand-400: #c5a073;
+  --color-sand-500: #a88254;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.glass-panel {
+  background: rgba(250, 248, 244, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.glass-panel-dark {
+  background: rgba(15, 36, 25, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(232, 220, 200, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes markerReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes markerPulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.tripcraft-marker-enter {
+  animation: markerReveal 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tripcraft-marker-ring {
+  animation: markerPulseRing 1.7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
